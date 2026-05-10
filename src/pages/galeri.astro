@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import { Image, getImage } from 'astro:assets';
+import { HERO_IMAGES, GALLERY_IMAGES } from '../config/images';
+
+const optimizedGallery = await Promise.all(
+  GALLERY_IMAGES.map((img) => getImage({ src: img, format: 'webp', width: 1200 }))
+);
+---
+
+<BaseLayout
+  title="Galeri"
+  description="Kenangan terbaik dari perjalanan KanGen Wisata Tour."
+>
+  <Hero
+    image={HERO_IMAGES.galeri}
+    title='<span class="text-primary">Galeri</span> Wisata'
+    subtitle="Kenangan terbaik dari perjalanan kami bersama."
+    height="50vh"
+  />
+
+  <section class="py-16 px-5 bg-light text-center">
+    <h2 class="text-3xl md:text-4xl text-secondary mb-10">Kenangan Liburan</h2>
+
+    <div class="gallery-grid max-w-6xl mx-auto grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5" id="galleryGrid">
+      {GALLERY_IMAGES.map((img, i) => (
+        <div class="gallery-item relative overflow-hidden rounded-xl cursor-pointer transition-transform duration-300 hover:-translate-y-1" data-page={Math.floor(i / 4) + 1} data-src={optimizedGallery[i].src} data-index={i}>
+          <Image src={img} alt={`Gallery Image ${i + 1}`} class="w-full h-full object-cover max-h-[500px]" width={400} />
+        </div>
+      ))}
+    </div>
+
+    <div class="pagination mt-5 flex justify-center gap-2.5" id="pagination">
+      <span class="page-bubble grid items-center w-7 h-7 text-light rounded-full cursor-pointer transition-all duration-300 hover:!bg-[#ff5500]" data-page="1">1</span>
+      <span class="page-bubble grid items-center w-7 h-7 text-light rounded-full cursor-pointer transition-all duration-300 hover:!bg-[#ff5500]" data-page="2">2</span>
+      <span class="page-bubble grid items-center w-7 h-7 text-light rounded-full cursor-pointer transition-all duration-300 hover:!bg-[#ff5500]" data-page="3">3</span>
+    </div>
+
+    <div id="popup" class="popup fixed inset-0 bg-black/80 hidden justify-center items-center z-50">
+      <span class="close absolute inset-0 z-10" id="popupClose"></span>
+      <img id="popup-img" class="popup-content max-w-[80%] max-h-[80%] m-auto z-20" src="" alt="Gallery popup" />
+      <span class="prev absolute top-1/2 left-2.5 w-9 h-9 bg-light text-dark text-3xl rounded-full cursor-pointer select-none z-20 flex items-center justify-center" id="prevBtn">&#10094;</span>
+      <span class="next absolute top-1/2 right-2.5 w-9 h-9 bg-light text-dark text-3xl rounded-full cursor-pointer select-none z-20 flex items-center justify-center" id="nextBtn">&#10095;</span>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const images = Array.from(document.querySelectorAll('#galleryGrid [data-src]'))
+    .map((el) => el.getAttribute('data-src'));
+
+  let currentImageIndex = 0;
+
+  function showPage(n) {
+    document.querySelectorAll('#galleryGrid > .gallery-item').forEach((el) => {
+      el.style.display = parseInt(el.getAttribute('data-page')) === n ? 'block' : 'none';
+    });
+    document.querySelectorAll('.page-bubble').forEach((b) => {
+      b.classList.toggle('active', b.getAttribute('data-page') === n);
+    });
+  }
+
+  function openPopup(index) {
+    currentImageIndex = index;
+    document.getElementById('popup-img').src = images[currentImageIndex];
+    document.getElementById('popup').style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  function navigate(direction) {
+    currentImageIndex = (currentImageIndex + direction + images.length) % images.length;
+    document.getElementById('popup-img').src = images[currentImageIndex];
+  }
+
+  document.querySelectorAll('.page-bubble').forEach((b) => {
+    b.addEventListener('click', () => showPage(parseInt(b.getAttribute('data-page'))));
+  });
+
+  document.querySelectorAll('#galleryGrid > .gallery-item').forEach((el) => {
+    el.addEventListener('click', () => openPopup(parseInt(el.getAttribute('data-index'))));
+  });
+
+  document.getElementById('popupClose')?.addEventListener('click', closePopup);
+  document.getElementById('prevBtn')?.addEventListener('click', () => navigate(-1));
+  document.getElementById('nextBtn')?.addEventListener('click', () => navigate(1));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePopup();
+    if (e.key === 'ArrowLeft') navigate(-1);
+    if (e.key === 'ArrowRight') navigate(1);
+  });
+
+  showPage(1);
+</script>
+
+<style>
+  .page-bubble {
+    background-color: rgba(255, 124, 67, 0.75);
+  }
+  .page-bubble.active {
+    background-color: #ff5500 !important;
+  }
+  .gallery-item img {
+    transition: transform 0.3s ease;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.1);
+  }
+  @media (max-width: 1024px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(200px, 1fr));
+    }
+  }
+  @media (max-width: 768px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+    .popup-content {
+      max-width: 90%;
+      max-height: 70%;
+    }
+    .prev, .next {
+      font-size: 20px;
+    }
+  }
+</style>

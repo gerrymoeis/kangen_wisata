@@ -1,0 +1,88 @@
+---
+import { SITE, NAV_ITEMS, CONTACT, SOCIAL } from '../config/site';
+---
+
+<footer class="bg-dark text-white py-12 pb-6 font-sans">
+  <div class="max-w-7xl mx-auto px-5 flex flex-wrap justify-between">
+    <div class="flex-1 p-5 min-w-[200px]">
+      <h3 class="text-xl mb-5 text-secondary">
+        <a href="/" class="text-secondary no-underline">{SITE.name}</a>
+      </h3>
+      <p class="text-base leading-relaxed">
+        <b>{SITE.name}</b> menyediakan pengalaman <b>wisata terbaik</b> di destinasi wisata
+        lokal <b>Indonesia</b>. Kami selalu berkomitmen memberikan <b>kenyamanan</b> dan
+        <b>kepuasan</b> kepada pelanggan.
+      </p>
+      <br />
+      <p><i class="fas fa-map-marker-alt mr-5"></i> {CONTACT.address}</p>
+      <p><i class="fas fa-phone mr-5"></i> {CONTACT.phone}</p>
+      <p><i class="fas fa-envelope mr-5"></i> {CONTACT.email}</p>
+    </div>
+
+    <div class="flex-1 p-5 min-w-[200px] links-section">
+      <h3 class="text-xl mb-5 text-secondary">Navigasi</h3>
+      <ul class="list-none p-0">
+        {NAV_ITEMS.map((item) => (
+          <li class="mb-2.5">
+            <a href={item.href} class="text-white no-underline text-lg transition-colors duration-300 hover:text-secondary">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="flex-1 p-5 min-w-[200px]">
+      <h3 class="text-xl mb-5 text-secondary">Newsletter</h3>
+      <p>Berlangganan untuk mendapatkan informasi wisata terbaru</p>
+      <br />
+      <form class="grid gap-2.5 newsletter-form" action="#">
+        <input
+          type="email"
+          placeholder="Email Anda"
+          required
+          class="p-2.5 border-none rounded w-full"
+        />
+        <button
+          type="submit"
+          class="p-2.5 px-5 border-none bg-secondary text-white rounded cursor-pointer transition-colors duration-300 hover:bg-[#e66b38]"
+        >
+          Berlangganan
+        </button>
+      </form>
+      <div class="flex gap-6 my-5 social-icons">
+        <a href={SOCIAL.facebook} class="text-white text-2xl mr-2.5"><i class="fab fa-facebook-f"></i></a>
+        <a href={SOCIAL.instagram} class="text-white text-2xl mr-2.5"><i class="fab fa-instagram"></i></a>
+        <a href={SOCIAL.twitter} class="text-white text-2xl mr-2.5"><i class="fab fa-twitter"></i></a>
+        <a href={SOCIAL.tiktok} class="text-white text-2xl mr-2.5"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center pt-5 text-sm border-t border-white/20">
+    <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  @media (max-width: 768px) {
+    footer .flex-wrap {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    footer .p-5 {
+      padding: 30px;
+    }
+
+    .newsletter-form input {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .social-icons {
+      margin: 30px 0 20px;
+      justify-content: center;
+    }
+  }
+</style>

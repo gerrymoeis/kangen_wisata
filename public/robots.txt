@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kangen-wisata-tour.vercel.app/sitemap-index.xml

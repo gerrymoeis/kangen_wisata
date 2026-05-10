@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ArmadaSlider from '../components/ArmadaSlider.astro';
+import { HERO_IMAGES, ARMADA_DATA } from '../config/images';
+---
+
+<BaseLayout
+  title="Armada"
+  description="Pilihan armada terbaik KanGen Wisata Tour dengan fasilitas lengkap dan nyaman."
+>
+  <Hero
+    image={HERO_IMAGES.armada}
+    title='<span class="text-primary">Armada</span> Kami'
+    subtitle="Pilihan armada terbaik dengan fasilitas yang lengkap dan nyaman."
+    height="60vh"
+  />
+
+  <section class="py-16 px-5 bg-light">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl text-secondary mb-10">Jenis Armada</h2>
+      <div class="grid gap-8">
+        {ARMADA_DATA.map((armada, i) => (
+          <ArmadaSlider
+            name={armada.name}
+            type={armada.type}
+            capacity={armada.capacity}
+            services={armada.services}
+            features={armada.features}
+            images={armada.images.map((src) => ({ src, alt: armada.name }))}
+            index={i}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

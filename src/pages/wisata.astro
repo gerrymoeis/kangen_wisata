@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import TourCard from '../components/TourCard.astro';
+import { HERO_IMAGES, TOUR_DATA } from '../config/images';
+---
+
+<BaseLayout
+  title="Wisata"
+  description="Jelajahi pilihan paket wisata terbaik dari KanGen Wisata Tour."
+>
+  <Hero
+    image={HERO_IMAGES.wisata}
+    title='Pilihan <span class="text-primary">Wisata</span> Kami'
+    subtitle="Jelajahi keindahan alam dan budaya Indonesia bersama KanGen Wisata Tour"
+    height="60vh"
+  />
+
+  <section class="py-16 px-5 bg-light">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-3xl md:text-4xl text-secondary mb-10">Paket Wisata</h2>
+      {TOUR_DATA.map((tour) => (
+        <TourCard
+          image={tour.image}
+          name={tour.name}
+          price={tour.price}
+          route={tour.route}
+          accommodation={tour.accommodation}
+          description={tour.description}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

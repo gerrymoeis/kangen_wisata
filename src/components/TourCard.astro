@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  image: ImageMetadata;
+  name: string;
+  price: string;
+  route: string;
+  accommodation: string;
+  description: string;
+}
+
+const { image, name, price, route, accommodation, description } = Astro.props;
+---
+
+<article class="grid md:grid-cols-2 bg-white mb-8 p-5 shadow-[0_5px_15px_rgba(0,0,0,0.1)] rounded-xl overflow-hidden transition-transform duration-300 hover:-translate-y-2.5">
+  <div class="self-center">
+    <Image
+      src={image}
+      alt={name}
+      class="w-full rounded-xl object-cover max-h-[400px] min-h-[275px]"
+      width={800}
+    />
+  </div>
+  <div class="grid content-between text-left px-0 md:px-5">
+    <h3 class="text-2xl md:text-3xl text-secondary mb-5">{name}</h3>
+    <div class="text-base leading-relaxed space-y-1.5">
+      <p><strong>Harga:</strong> {price}</p>
+      <p><strong>Rute:</strong> {route}</p>
+      <p><strong>Penginapan:</strong> {accommodation}</p>
+      <p>{description}</p>
+    </div>
+    <a
+      href="/reservasi"
+      class="justify-self-start inline-block bg-secondary text-white px-5 py-2.5 rounded mt-4 no-underline transition-colors duration-300 hover:bg-[#e56b39]"
+    >
+      Reservasi Sekarang
+    </a>
+  </div>
+</article>

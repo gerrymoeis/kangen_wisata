@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import { SITE, NAV_ITEMS } from '../config/site';
+import { LOGO } from '../config/images';
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="fixed top-0 w-full flex justify-between items-center px-8 py-4 bg-dark-teal text-white shadow-lg z-50 transition-colors duration-300" id="navbar">
+  <div class="logo">
+    <a href="/">
+      <Image src={LOGO} alt={SITE.name} class="h-12 object-center" quality={80} />
+    </a>
+  </div>
+
+  <ul class="hidden md:flex list-none gap-8" id="nav-links">
+    {NAV_ITEMS.map((item) => (
+      <li>
+        <a
+          href={item.href}
+          class:list={[
+            'text-white no-underline text-base transition-colors duration-300 hover:text-accent',
+            { 'text-accent': currentPath === item.href },
+          ]}
+        >
+          {item.label}
+        </a>
+      </li>
+    ))}
+    <li class="md:hidden block mt-5 ml-8">
+      <a
+        href="/reservasi"
+        class="bg-accent text-dark-teal px-4 py-2 rounded font-bold no-underline transition-colors duration-300 hover:bg-white hover:text-accent"
+      >
+        Reservasi Sekarang
+      </a>
+    </li>
+  </ul>
+
+  <div class="hidden md:block cta-desktop">
+    <a
+      href="/reservasi"
+      class="bg-accent text-dark-teal px-4 py-2 rounded font-bold no-underline transition-colors duration-300 hover:bg-white hover:text-accent"
+    >
+      Reservasi Sekarang
+    </a>
+  </div>
+
+  <button class="flex md:hidden flex-col cursor-pointer hamburger" id="hamburger" aria-label="Menu">
+    <span class="w-6 h-0.5 bg-white my-1 transition-all duration-300 block"></span>
+    <span class="w-6 h-0.5 bg-white my-1 transition-all duration-300 block"></span>
+    <span class="w-6 h-0.5 bg-white my-1 transition-all duration-300 block"></span>
+  </button>
+</nav>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+
+  hamburger?.addEventListener('click', () => {
+    navLinks?.classList.toggle('active');
+    hamburger.classList.toggle('active');
+  });
+
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      navbar?.classList.add('scrolled');
+    } else {
+      navbar?.classList.remove('scrolled');
+    }
+  });
+</script>
+
+<style>
+  .navbar.scrolled {
+    background-color: #00394d;
+  }
+
+  @media (max-width: 768px) {
+    #nav-links {
+      padding: 15px;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: -300px;
+      background-color: #004d66;
+      width: 100%;
+      opacity: 0;
+      transition: all 0.5s ease;
+    }
+
+    #nav-links.active {
+      left: 0;
+      opacity: 1;
+    }
+
+    #nav-links li {
+      margin-left: 2rem;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 10px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -10px);
+    }
+  }
+</style>

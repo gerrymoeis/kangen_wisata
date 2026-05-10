@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import { Image } from 'astro:assets';
+import { HERO_IMAGES, OWNER_IMAGES, TOUR_DATA, GALLERY_IMAGES } from '../config/images';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Profil"
+  description="KanGen Wisata Tour didirikan oleh Mustiady pada tahun 2010 dengan visi untuk menghadirkan pengalaman wisata yang menyenangkan dan aman."
+>
+  <Hero
+    image={HERO_IMAGES.profil}
+    title='Profil <span class="text-primary">KanGen Wisata Tour</span>'
+    subtitle="Temukan kisah kami dan pengalaman wisata yang tak terlupakan"
+    height="60vh"
+  />
+
+  <section class="py-16 px-5 bg-light">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+      <div class="md:max-w-[50%]">
+        <h2 class="text-3xl md:text-4xl text-secondary mb-5">Tentang Kami</h2>
+        <p class="text-lg leading-relaxed text-dark">
+          <b>KanGen Wisata Tour</b> didirikan oleh <strong>Mustiady</strong> pada tahun 2010
+          dengan visi untuk menghadirkan pengalaman wisata yang menyenangkan dan aman. Dengan
+          pengalaman lebih dari 10 tahun, kami melayani wisatawan lokal maupun mancanegara,
+          menjelajahi keindahan alam Indonesia yang luar biasa.
+        </p>
+      </div>
+      <div class="relative flex-1">
+        <Image
+          src={OWNER_IMAGES[0]}
+          alt="Owner"
+          class="w-full max-w-sm rounded-xl shadow-[0_3px_20px_#111]"
+          width={600}
+        />
+        <div class="hidden md:block absolute top-3/4 -left-[150px] max-h-[50%] max-w-[75%]">
+          <Image
+            src={OWNER_IMAGES[1]}
+            alt="Owner"
+            class="w-full object-cover rounded-xl shadow-[0_3px_20px_#111]"
+            width={600}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-5 bg-secondary">
+    <div class="max-w-6xl mx-auto text-center grid gap-8">
+      <h2 class="text-3xl md:text-4xl text-light">Pengalaman Wisata</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        {TOUR_DATA.map((tour) => (
+          <div class="w-full bg-[#f0f0f0] rounded-xl overflow-hidden shadow-[0_5px_20px_rgba(0,0,0,0.1)] transition-transform duration-300 hover:scale-105">
+            <Image
+              src={tour.image}
+              alt={tour.name}
+              class="w-full h-50 object-cover"
+              width={600}
+            />
+            <div class="p-5">
+              <h3 class="text-2xl text-secondary mb-2.5">{tour.name}</h3>
+              <p class="text-base leading-relaxed">{tour.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-5 bg-light">
+    <div class="max-w-6xl mx-auto text-center grid gap-8">
+      <h2 class="text-3xl md:text-4xl text-secondary">Galeri Wisata</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+        {GALLERY_IMAGES.slice(0, 4).map((img, i) => (
+          <div class="w-full rounded-xl overflow-hidden">
+            <Image
+              src={img}
+              alt={`Gallery Image ${i + 1}`}
+              class="w-full h-50 object-cover transition-transform duration-300 hover:scale-110"
+              width={400}
+            />
+          </div>
+        ))}
+      </div>
+      <a
+        href="/galeri"
+        class="justify-self-center inline-block px-8 py-4 bg-primary text-white rounded-full text-lg no-underline transition-colors duration-300 hover:bg-[#e5533c]"
+      >
+        Lihat Galeri
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+
+interface ArmadaImage {
+  src: ImageMetadata;
+  alt: string;
+}
+
+interface Props {
+  name: string;
+  type: string;
+  capacity: string;
+  services: string;
+  features: string;
+  images: ArmadaImage[];
+  index: number;
+}
+
+const { name, type, capacity, services, features, images, index } = Astro.props;
+const sliderId = `slider-${index}`;
+---
+
+<article class="grid md:grid-cols-[1fr_1.5fr] bg-white p-5 shadow-[0_5px_15px_rgba(0,0,0,0.1)] rounded-xl overflow-hidden transition-transform duration-300 hover:-translate-y-2.5 gap-5 items-center">
+  <div class="relative max-w-md mx-auto w-full" data-slider-wrapper={sliderId}>
+    <div
+      class="flex aspect-[4/3] overflow-x-auto snap-x snap-mandatory scroll-smooth rounded-xl cursor-grab"
+      data-slider={sliderId}
+    >
+      {images.map((img) => (
+        <div class="flex-[1_0_100%] snap-start">
+          <Image src={img.src} alt={img.alt} class="w-full h-full object-cover" width={800} />
+        </div>
+      ))}
+    </div>
+    <button
+      class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 text-dark w-8 h-8 rounded-full cursor-pointer text-lg z-10 border-0 flex items-center justify-center hover:bg-white transition-colors"
+      data-prev={sliderId}
+      aria-label="Previous image"
+    >
+      &#10094;
+    </button>
+    <button
+      class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 text-dark w-8 h-8 rounded-full cursor-pointer text-lg z-10 border-0 flex items-center justify-center hover:bg-white transition-colors"
+      data-next={sliderId}
+      aria-label="Next image"
+    >
+      &#10095;
+    </button>
+  </div>
+  <div class="text-left">
+    <h3 class="text-2xl md:text-3xl text-secondary mb-4">{name}</h3>
+    <div class="text-base leading-relaxed space-y-1.5">
+      <p><strong>Tipe:</strong> {type}</p>
+      <p><strong>Kapasitas:</strong> {capacity}</p>
+      <p><strong>Layanan:</strong> {services}</p>
+      <p><strong>Fitur:</strong> {features}</p>
+    </div>
+  </div>
+</article>
+
+<script>
+  document.querySelectorAll('[data-slider]').forEach((slider) => {
+    const wrapper = slider.closest('[data-slider-wrapper]');
+    const prevBtn = wrapper?.querySelector('[data-prev]');
+    const nextBtn = wrapper?.querySelector('[data-next]');
+
+    const scrollAmount = () => slider.clientWidth;
+
+    prevBtn?.addEventListener('click', () => {
+      slider.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      slider.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+    });
+  });
+</script>

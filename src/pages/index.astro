@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import { Image } from 'astro:assets';
+import { HERO_IMAGES, TOUR_DATA } from '../config/images';
+import profilBg from '../assets/profil-bg-hero.jpeg';
+---
+
+<BaseLayout title="Beranda">
+  <Hero
+    image={HERO_IMAGES.home}
+    title='Selamat Datang di <span class="text-primary">KanGen Wisata Tour</span>'
+    subtitle="Jelajahi Keindahan Wisata Lokal Indonesia Bersama Kami."
+    ctaText="Mulai Wisata"
+    ctaHref="#explore"
+  />
+
+  <section class="py-12 md:py-16 bg-primary" id="profil">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row items-center gap-10">
+      <div class="flex-1 text-center md:text-left">
+        <h2 class="text-3xl md:text-4xl text-light mb-5">Profil Kami</h2>
+        <p class="text-lg leading-relaxed text-light">
+          <b>KanGen Wisata Tour</b> adalah penyedia <b>layanan perjalanan wisata</b> yang
+          berdedikasi untuk memberikan pengalaman wisata yang <b>tak terlupakan</b>. Dengan
+          armada <b>bus</b> dan <b>mobil travel</b> yang nyaman, kami siap membawa Anda
+          menjelajahi <b>destinasi terbaik</b> di <b>Indonesia</b>.
+        </p>
+        <a
+          href="/profil"
+          class="inline-block bg-light text-secondary px-6 py-3 mt-5 uppercase rounded no-underline transition-colors duration-300 hover:bg-[#e66b38] hover:text-light"
+        >
+          Baca Selengkapnya
+        </a>
+      </div>
+      <div class="flex-1">
+        <Image
+          src={profilBg}
+          alt="Profil Bisnis"
+          class="w-full rounded-lg shadow-[0_8px_16px_rgba(0,0,0,0.1)] transition-transform duration-300 hover:-translate-y-2.5"
+          width={800}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-16 text-center bg-light" id="explore">
+    <h2 class="text-3xl md:text-4xl mb-8">Destinasi Wisata Unggulan</h2>
+    <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row gap-5">
+      {TOUR_DATA.map((tour) => (
+        <div class="relative overflow-hidden flex-1 group cursor-pointer">
+          <Image
+            src={tour.image}
+            alt={tour.name}
+            class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+            width={600}
+          />
+          <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center flex-col text-white">
+            <h3 class="text-2xl mb-2.5">{tour.name}</h3>
+            <p class="text-base px-4">{tour.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+    <a
+      href="/wisata"
+      class="inline-block px-6 py-2.5 bg-[#555] text-white rounded-full mt-5 no-underline transition-colors duration-300 hover:bg-dark"
+    >
+      Lihat Semua Destinasi
+    </a>
+  </section>
+
+  <section class="py-12 md:py-16 bg-primary text-white text-center">
+    <div>
+      <h2 class="text-3xl md:text-4xl mb-5">Mau Liburan Seru?</h2>
+      <p class="text-lg mb-8">Ayo pesan perjalanan Anda sekarang dan nikmati pengalaman tak terlupakan.</p>
+      <a
+        href="/reservasi"
+        class="inline-block px-8 py-4 bg-white text-primary rounded-full text-lg no-underline transition-colors duration-300 hover:bg-[#e5533c] hover:text-white"
+      >
+        Reservasi Sekarang
+      </a>
+    </div>
+  </section>
+</BaseLayout>

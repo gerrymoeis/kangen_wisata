@@ -1,0 +1,16 @@
+{
+    "name": "kangen-wisata",
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+        "preview": "astro preview",
+        "build": "astro build",
+        "dev": "astro dev"
+    },
+    "dependencies": {
+        "@astrojs/sitemap": "^3.7.2",
+        "@tailwindcss/vite": "^4.3.0",
+        "astro": "^6.3.1",
+        "tailwindcss": "^4.3.0"
+    }
+}

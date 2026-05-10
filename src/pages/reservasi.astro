@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import { HERO_IMAGES } from '../config/images';
+import { CONTACT, WHATSAPP_MESSAGE } from '../config/site';
+---
+
+<BaseLayout
+  title="Reservasi"
+  description="Lengkapi data berikut untuk melanjutkan reservasi perjalanan wisata Anda bersama KanGen Wisata Tour."
+>
+  <Hero
+    image={HERO_IMAGES.reservasi}
+    title='Formulir <span class="text-primary">Reservasi</span>'
+    subtitle="Lengkapi data berikut untuk melanjutkan reservasi Anda."
+    height="50vh"
+  />
+
+  <section class="py-16 px-5">
+    <form
+      id="reservationForm"
+      onsubmit="submitReservation(event)"
+      class="max-w-lg mx-auto bg-[#eee] rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.5)] p-8"
+    >
+      <h2 class="text-3xl text-secondary mb-5 text-center">Data Reservasi</h2>
+
+      <label for="name" class="block font-bold mt-2.5 mb-1">Nama Lengkap:</label>
+      <input type="text" id="name" name="name" required
+        class="w-full p-2.5 border border-[#ddd] rounded mb-4" />
+
+      <label for="phone" class="block font-bold mt-2.5 mb-1">Nomor Telepon:</label>
+      <input type="tel" id="phone" name="phone" required
+        class="w-full p-2.5 border border-[#ddd] rounded mb-4" />
+
+      <label for="email" class="block font-bold mt-2.5 mb-1">Email (Opsional):</label>
+      <input type="email" id="email" name="email"
+        class="w-full p-2.5 border border-[#ddd] rounded mb-4" />
+
+      <label for="groupSize" class="block font-bold mt-2.5 mb-1">Jumlah Orang:</label>
+      <input type="number" id="groupSize" name="groupSize" required min="1"
+        class="w-full p-2.5 border border-[#ddd] rounded mb-4" />
+
+      <label class="block font-bold mt-2.5 mb-1">Apakah Menginap?</label>
+      <div class="mb-4">
+        <label class="mr-2.5 font-normal"><input type="radio" name="stay" value="Ya" required /> Ya</label>
+        <label class="font-normal"><input type="radio" name="stay" value="Tidak" required /> Tidak</label>
+      </div>
+
+      <label for="stayDuration" class="block font-bold mt-2.5 mb-1">Berapa Hari Menginap? (Jika Menginap)</label>
+      <input type="number" id="stayDuration" name="stayDuration" min="1" disabled required
+        class="w-full p-2.5 border border-[#ddd] rounded mb-4" />
+
+      <label for="destination" class="block font-bold mt-2.5 mb-1">Destinasi Daerah:</label>
+      <input type="text" id="destination" name="destination" required
+        class="w-full p-2.5 border border-[#ddd] rounded mb-4" />
+
+      <label for="notes" class="block font-bold mt-2.5 mb-1">Pesan Tambahan (Opsional):</label>
+      <textarea id="notes" name="notes"
+        class="w-full p-2.5 border border-[#ddd] rounded mb-4"></textarea>
+
+      <button type="submit"
+        class="w-full py-4 bg-secondary text-white text-lg border-0 rounded cursor-pointer transition-colors duration-300 hover:bg-[#ff5500]">
+        Reservasi via WhatsApp
+      </button>
+    </form>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ waNumber: CONTACT.waNumber }}>
+  document.querySelectorAll('input[name="stay"]').forEach((radio) => {
+    radio.addEventListener('change', function () {
+      const stayInput = document.getElementById('stayDuration');
+      if (stayInput) stayInput.disabled = this.value === 'Tidak';
+    });
+  });
+
+  function submitReservation(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value || 'Tidak Diketahui';
+    const groupSize = document.getElementById('groupSize').value;
+    const stay = document.querySelector('input[name="stay"]:checked')?.value || 'Tidak';
+    const stayDuration =
+      stay === 'Ya' ? document.getElementById('stayDuration').value + ' Hari' : 'Tidak Menginap';
+    const destination = document.getElementById('destination').value;
+    const notes = document.getElementById('notes').value || 'Tidak Ada Pesan Tambahan';
+
+    const message =
+      `Halo *KanGen Wisata Tour*` +
+      `\nSaya ingin melakukan reservasi dengan data berikut:` +
+      `\n*Nama*: ${name}` +
+      `\n*Nomor Telepon*: ${phone}` +
+      `\n*Email*: ${email}` +
+      `\n*Jumlah Orang*: ${groupSize}` +
+      `\n*Menginap*: ${stay}` +
+      `\n*Durasi Menginap*: ${stayDuration}` +
+      `\n*Destinasi Daerah*: ${destination}` +
+      `\n*Pesan Tambahan*: ${notes}` +
+      `\n*Terima kasih!*`;
+
+    const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+    window.open(waUrl, '_blank');
+  }
+
+  window.submitReservation = submitReservation;
+</script>
