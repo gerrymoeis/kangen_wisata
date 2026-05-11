@@ -33,29 +33,20 @@ import { SITE, NAV_ITEMS, CONTACT, SOCIAL } from '../config/site';
     </div>
 
     <div class="flex-1 p-5 min-w-[200px]">
-      <h3 class="text-xl mb-5 text-secondary">Newsletter</h3>
-      <p>Berlangganan untuk mendapatkan informasi wisata terbaru</p>
-      <br />
-      <form class="grid gap-2.5 newsletter-form" action="#">
-        <input
-          type="email"
-          placeholder="Email Anda"
-          required
-          class="p-2.5 border-none rounded w-full"
-        />
-        <button
-          type="submit"
-          class="p-2.5 px-5 border-none bg-secondary text-white rounded cursor-pointer transition-colors duration-300 hover:bg-[#e66b38]"
-        >
-          Berlangganan
-        </button>
-      </form>
-      <div class="flex gap-6 my-5 social-icons">
-        <a href={SOCIAL.facebook} class="text-white text-2xl mr-2.5"><i class="fab fa-facebook-f"></i></a>
-        <a href={SOCIAL.instagram} class="text-white text-2xl mr-2.5"><i class="fab fa-instagram"></i></a>
-        <a href={SOCIAL.twitter} class="text-white text-2xl mr-2.5"><i class="fab fa-twitter"></i></a>
-        <a href={SOCIAL.tiktok} class="text-white text-2xl mr-2.5"><i class="fab fa-tiktok"></i></a>
+      <h3 class="text-xl mb-5 text-secondary">Ikuti Kami</h3>
+      <p class="mb-4">Ikuti media sosial kami untuk info wisata terbaru</p>
+      <div class="flex gap-4 mb-6 social-icons">
+        <a href={SOCIAL.facebook} class="text-white text-2xl transition-colors duration-300 hover:text-secondary"><i class="fab fa-facebook-f"></i></a>
+        <a href={SOCIAL.instagram} class="text-white text-2xl transition-colors duration-300 hover:text-secondary"><i class="fab fa-instagram"></i></a>
+        <a href={SOCIAL.twitter} class="text-white text-2xl transition-colors duration-300 hover:text-secondary"><i class="fab fa-twitter"></i></a>
+        <a href={SOCIAL.tiktok} class="text-white text-2xl transition-colors duration-300 hover:text-secondary"><i class="fab fa-tiktok"></i></a>
       </div>
+      <a
+        href="/reservasi"
+        class="block bg-secondary text-white px-5 py-3 rounded font-bold no-underline transition-all duration-300 hover:bg-white hover:text-secondary text-center"
+      >
+        Reservasi Sekarang
+      </a>
     </div>
   </div>
 
@@ -73,11 +64,6 @@ import { SITE, NAV_ITEMS, CONTACT, SOCIAL } from '../config/site';
 
     footer .p-5 {
       padding: 30px;
-    }
-
-    .newsletter-form input {
-      width: 100%;
-      margin-bottom: 10px;
     }
 
     .social-icons {

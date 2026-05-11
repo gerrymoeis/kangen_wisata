@@ -18,8 +18,9 @@ import { HERO_IMAGES, TOUR_DATA } from '../config/images';
 
   <section class="py-16 px-5 bg-light">
     <div class="max-w-6xl mx-auto text-center">
-      <h2 class="text-3xl md:text-4xl text-secondary mb-10">Paket Wisata</h2>
-      {TOUR_DATA.map((tour) => (
+      <h2 class="text-3xl md:text-4xl text-secondary mb-10" data-aos="fade-up">Paket Wisata</h2>
+      {TOUR_DATA.map((tour, i) => (
+        <div data-aos="fade-up" data-aos-delay={i * 150}>
         <TourCard
           image={tour.image}
           name={tour.name}
@@ -28,6 +29,7 @@ import { HERO_IMAGES, TOUR_DATA } from '../config/images';
           accommodation={tour.accommodation}
           description={tour.description}
         />
+      </div>
       ))}
     </div>
   </section>

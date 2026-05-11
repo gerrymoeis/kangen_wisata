@@ -20,9 +20,9 @@ import { CONTACT, WHATSAPP_MESSAGE } from '../config/site';
     <form
       id="reservationForm"
       onsubmit="submitReservation(event)"
-      class="max-w-lg mx-auto bg-[#eee] rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.5)] p-8"
+      class="max-w-lg mx-auto bg-[#eee] rounded-lg shadow-[0_4px_10px_rgba(0,0,0,0.5)] p-8" data-aos="fade-up" data-aos-delay="100"
     >
-      <h2 class="text-3xl text-secondary mb-5 text-center">Data Reservasi</h2>
+      <h2 class="text-3xl text-secondary mb-5 text-center" data-aos="fade-up">Data Reservasi</h2>
 
       <label for="name" class="block font-bold mt-2.5 mb-1">Nama Lengkap:</label>
       <input type="text" id="name" name="name" required
@@ -59,7 +59,7 @@ import { CONTACT, WHATSAPP_MESSAGE } from '../config/site';
         class="w-full p-2.5 border border-[#ddd] rounded mb-4"></textarea>
 
       <button type="submit"
-        class="w-full py-4 bg-secondary text-white text-lg border-0 rounded cursor-pointer transition-colors duration-300 hover:bg-[#ff5500]">
+        class="w-full py-4 bg-secondary text-white text-lg border-0 rounded cursor-pointer transition-all duration-300 hover:bg-[#ff5500] hover:scale-[1.02] active:scale-95">
         Reservasi via WhatsApp
       </button>
     </form>

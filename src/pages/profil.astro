@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import { Image } from 'astro:assets';
 import { HERO_IMAGES, OWNER_IMAGES, TOUR_DATA, GALLERY_IMAGES } from '../config/images';
 import { SITE } from '../config/site';
+import ParallaxSection from '../components/ParallaxSection.astro';
 ---
 
 <BaseLayout
@@ -18,8 +19,8 @@ import { SITE } from '../config/site';
   />
 
   <section class="py-16 px-5 bg-light">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
-      <div class="md:max-w-[50%]">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-10">
+      <div class="md:w-1/2 text-center md:text-left" data-aos="fade-right">
         <h2 class="text-3xl md:text-4xl text-secondary mb-5">Tentang Kami</h2>
         <p class="text-lg leading-relaxed text-dark">
           <b>KanGen Wisata Tour</b> didirikan oleh <strong>Mustiady</strong> pada tahun 2010
@@ -28,19 +29,21 @@ import { SITE } from '../config/site';
           menjelajahi keindahan alam Indonesia yang luar biasa.
         </p>
       </div>
-      <div class="relative flex-1">
-        <Image
-          src={OWNER_IMAGES[0]}
-          alt="Owner"
-          class="w-full max-w-sm rounded-xl shadow-[0_3px_20px_#111]"
-          width={600}
-        />
-        <div class="hidden md:block absolute top-3/4 -left-[150px] max-h-[50%] max-w-[75%]">
+      <div class="md:w-1/2 grid grid-cols-2 gap-4" data-aos="fade-left" data-aos-delay="200">
+        <div class="overflow-hidden rounded-xl shadow-[0_3px_20px_#111]">
+          <Image
+            src={OWNER_IMAGES[0]}
+            alt="Owner"
+            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+            width={400}
+          />
+        </div>
+        <div class="overflow-hidden rounded-xl shadow-[0_3px_20px_#111] mt-8">
           <Image
             src={OWNER_IMAGES[1]}
             alt="Owner"
-            class="w-full object-cover rounded-xl shadow-[0_3px_20px_#111]"
-            width={600}
+            class="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+            width={400}
           />
         </div>
       </div>
@@ -49,10 +52,10 @@ import { SITE } from '../config/site';
 
   <section class="py-16 px-5 bg-secondary">
     <div class="max-w-6xl mx-auto text-center grid gap-8">
-      <h2 class="text-3xl md:text-4xl text-light">Pengalaman Wisata</h2>
+      <h2 class="text-3xl md:text-4xl text-light" data-aos="fade-up">Pengalaman Wisata</h2>
       <div class="grid md:grid-cols-3 gap-8">
-        {TOUR_DATA.map((tour) => (
-          <div class="w-full bg-[#f0f0f0] rounded-xl overflow-hidden shadow-[0_5px_20px_rgba(0,0,0,0.1)] transition-transform duration-300 hover:scale-105">
+        {TOUR_DATA.map((tour, i) => (
+          <div class="w-full bg-[#f0f0f0] rounded-xl overflow-hidden shadow-[0_5px_20px_rgba(0,0,0,0.1)] transition-all duration-500 hover:scale-105 hover:shadow-[0_10px_30px_rgba(0,0,0,0.2)]" data-aos="fade-up" data-aos-delay={i * 150}>
             <Image
               src={tour.image}
               alt={tour.name}
@@ -69,10 +72,16 @@ import { SITE } from '../config/site';
     </div>
   </section>
 
+  <ParallaxSection image={HERO_IMAGES.galeri} height="50vh">
+    <p class="text-2xl md:text-4xl font-light italic max-w-3xl mx-auto" data-aos="zoom-in">
+      "Perjalanan bukan sekadar melihat tempat baru, tapi juga menemukan cerita baru."
+    </p>
+  </ParallaxSection>
+
   <section class="py-16 px-5 bg-light">
     <div class="max-w-6xl mx-auto text-center grid gap-8">
-      <h2 class="text-3xl md:text-4xl text-secondary">Galeri Wisata</h2>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <h2 class="text-3xl md:text-4xl text-secondary" data-aos="fade-up">Galeri Wisata</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5" data-aos="fade-up" data-aos-delay="200">
         {GALLERY_IMAGES.slice(0, 4).map((img, i) => (
           <div class="w-full rounded-xl overflow-hidden">
             <Image
@@ -86,7 +95,7 @@ import { SITE } from '../config/site';
       </div>
       <a
         href="/galeri"
-        class="justify-self-center inline-block px-8 py-4 bg-primary text-white rounded-full text-lg no-underline transition-colors duration-300 hover:bg-[#e5533c]"
+        class="justify-self-center inline-block px-8 py-4 bg-primary text-white rounded-full text-lg no-underline transition-all duration-300 hover:bg-[#e5533c] hover:scale-105 active:scale-95"
       >
         Lihat Galeri
       </a>

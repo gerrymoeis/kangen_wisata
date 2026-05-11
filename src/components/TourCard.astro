@@ -13,12 +13,12 @@ interface Props {
 const { image, name, price, route, accommodation, description } = Astro.props;
 ---
 
-<article class="grid md:grid-cols-2 bg-white mb-8 p-5 shadow-[0_5px_15px_rgba(0,0,0,0.1)] rounded-xl overflow-hidden transition-transform duration-300 hover:-translate-y-2.5">
-  <div class="self-center">
+<article class="grid md:grid-cols-2 bg-white mb-8 p-5 shadow-[0_5px_15px_rgba(0,0,0,0.1)] rounded-xl overflow-hidden transition-all duration-500 hover:-translate-y-2.5 hover:shadow-[0_15px_30px_rgba(0,0,0,0.15)] group">
+  <div class="self-center overflow-hidden rounded-xl">
     <Image
       src={image}
       alt={name}
-      class="w-full rounded-xl object-cover max-h-[400px] min-h-[275px]"
+      class="w-full object-cover max-h-[400px] min-h-[275px] transition-transform duration-500 group-hover:scale-110"
       width={800}
     />
   </div>
@@ -32,7 +32,7 @@ const { image, name, price, route, accommodation, description } = Astro.props;
     </div>
     <a
       href="/reservasi"
-      class="justify-self-start inline-block bg-secondary text-white px-5 py-2.5 rounded mt-4 no-underline transition-colors duration-300 hover:bg-[#e56b39]"
+      class="justify-self-start inline-block bg-secondary text-white px-5 py-2.5 rounded mt-4 no-underline transition-all duration-300 hover:bg-[#e56b39] hover:scale-105 active:scale-95"
     >
       Reservasi Sekarang
     </a>

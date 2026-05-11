@@ -20,15 +20,15 @@ const { name, type, capacity, services, features, images, index } = Astro.props;
 const sliderId = `slider-${index}`;
 ---
 
-<article class="grid md:grid-cols-[1fr_1.5fr] bg-white p-5 shadow-[0_5px_15px_rgba(0,0,0,0.1)] rounded-xl overflow-hidden transition-transform duration-300 hover:-translate-y-2.5 gap-5 items-center">
+<article class="grid md:grid-cols-[1fr_1.5fr] bg-white p-5 shadow-[0_5px_15px_rgba(0,0,0,0.1)] rounded-xl overflow-hidden transition-all duration-500 hover:-translate-y-2.5 hover:shadow-[0_15px_30px_rgba(0,0,0,0.15)] gap-5 items-center group">
   <div class="relative max-w-md mx-auto w-full" data-slider-wrapper={sliderId}>
     <div
       class="flex aspect-[4/3] overflow-x-auto snap-x snap-mandatory scroll-smooth rounded-xl cursor-grab"
       data-slider={sliderId}
     >
       {images.map((img) => (
-        <div class="flex-[1_0_100%] snap-start">
-          <Image src={img.src} alt={img.alt} class="w-full h-full object-cover" width={800} />
+        <div class="flex-[1_0_100%] snap-start overflow-hidden">
+          <Image src={img.src} alt={img.alt} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" width={800} />
         </div>
       ))}
     </div>

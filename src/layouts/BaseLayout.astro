@@ -1,4 +1,5 @@
 ---
+import '../styles/global.css';
 import { SITE } from '../config/site';
 import { LOGO } from '../config/images';
 import { getImage } from 'astro:assets';
@@ -41,3 +42,48 @@ const favicon = await getImage({ src: LOGO, format: 'webp', width: 48 });
     <Footer />
   </body>
 </html>
+
+<script>
+  function initAOS() {
+    const els = document.querySelectorAll('[data-aos]');
+    els.forEach(el => el.classList.remove('aos-animate'));
+    if (els.length === 0) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = parseInt(entry.target.getAttribute('data-aos-delay')) || 0;
+          setTimeout(() => entry.target.classList.add('aos-animate'), delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    els.forEach(el => observer.observe(el));
+  }
+
+  function initTouchHover() {
+    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (!isTouch) return;
+
+    document.addEventListener('click', (e) => {
+      const group = e.target.closest('.group');
+      if (!group) {
+        document.querySelectorAll('.touch-active').forEach(el => el.classList.remove('touch-active'));
+        return;
+      }
+      const wasActive = group.classList.contains('touch-active');
+      document.querySelectorAll('.touch-active').forEach(el => el.classList.remove('touch-active'));
+      if (!wasActive) {
+        group.classList.add('touch-active');
+      }
+    }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { initAOS(); initTouchHover(); });
+  } else {
+    initAOS();
+    initTouchHover();
+  }
+
+  document.addEventListener('astro:page-load', () => { initAOS(); initTouchHover(); });
+</script>

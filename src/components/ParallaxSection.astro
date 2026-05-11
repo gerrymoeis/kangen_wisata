@@ -1,0 +1,72 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image: ImageMetadata;
+  height?: string;
+}
+
+const { image, height = '60vh' } = Astro.props;
+const optimizedBg = await getImage({ src: image, format: 'webp', width: 1920 });
+---
+
+<section class="relative flex items-center justify-center overflow-hidden" style={`height: ${height};`} data-parallax-section>
+  <div
+    class="absolute inset-0 bg-cover bg-fixed bg-center"
+    style={`background-image: url(${optimizedBg.src});`}
+    aria-hidden="true"
+    data-parallax-bg
+  />
+  <div class="absolute inset-0 bg-black/40" />
+  <div class="relative z-10 text-center text-white px-4">
+    <slot />
+  </div>
+</section>
+
+<script>
+  function initParallax() {
+    const sections = document.querySelectorAll('[data-parallax-section]');
+    if (sections.length === 0) return;
+
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    if (!isMobile) return;
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          sections.forEach((section) => {
+            const rect = section.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+              const scrollProgress = -rect.top / (rect.height + window.innerHeight);
+              const bg = section.querySelector('[data-parallax-bg]');
+              if (bg) {
+                const maxMove = section.offsetHeight * 0.3;
+                bg.style.transform = `translateY(${scrollProgress * maxMove}px)`;
+              }
+            }
+          });
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initParallax);
+  } else {
+    initParallax();
+  }
+
+  document.addEventListener('astro:page-load', initParallax);
+</script>
+
+<style>
+  @media (max-width: 768px) {
+    [data-parallax-bg] {
+      background-attachment: scroll;
+    }
+  }
+</style>

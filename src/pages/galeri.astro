@@ -4,6 +4,9 @@ import Hero from '../components/Hero.astro';
 import { Image, getImage } from 'astro:assets';
 import { HERO_IMAGES, GALLERY_IMAGES } from '../config/images';
 
+const ITEMS_PER_PAGE = 4;
+const totalPages = Math.ceil(GALLERY_IMAGES.length / ITEMS_PER_PAGE);
+
 const optimizedGallery = await Promise.all(
   GALLERY_IMAGES.map((img) => getImage({ src: img, format: 'webp', width: 1200 }))
 );
@@ -21,7 +24,7 @@ const optimizedGallery = await Promise.all(
   />
 
   <section class="py-16 px-5 bg-light text-center">
-    <h2 class="text-3xl md:text-4xl text-secondary mb-10">Kenangan Liburan</h2>
+    <h2 class="text-3xl md:text-4xl text-secondary mb-10" data-aos="fade-up">Kenangan Liburan</h2>
 
     <div class="gallery-grid max-w-6xl mx-auto grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5" id="galleryGrid">
       {GALLERY_IMAGES.map((img, i) => (
@@ -32,9 +35,9 @@ const optimizedGallery = await Promise.all(
     </div>
 
     <div class="pagination mt-5 flex justify-center gap-2.5" id="pagination">
-      <span class="page-bubble grid items-center w-7 h-7 text-light rounded-full cursor-pointer transition-all duration-300 hover:!bg-[#ff5500]" data-page="1">1</span>
-      <span class="page-bubble grid items-center w-7 h-7 text-light rounded-full cursor-pointer transition-all duration-300 hover:!bg-[#ff5500]" data-page="2">2</span>
-      <span class="page-bubble grid items-center w-7 h-7 text-light rounded-full cursor-pointer transition-all duration-300 hover:!bg-[#ff5500]" data-page="3">3</span>
+      {Array.from({ length: totalPages }, (_, i) => (
+        <span class="page-bubble grid items-center w-7 h-7 text-light rounded-full cursor-pointer transition-all duration-300 hover:!bg-[#ff5500]" data-page={i + 1}>{i + 1}</span>
+      ))}
     </div>
 
     <div id="popup" class="popup fixed inset-0 bg-black/80 hidden justify-center items-center z-50">

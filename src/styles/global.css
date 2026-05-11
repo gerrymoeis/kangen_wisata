@@ -10,3 +10,68 @@
   --color-light: #f9f9f9;
   --color-accent: #ffcc00;
 }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+[data-aos] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-aos="fade-up"] { transform: translateY(30px); }
+[data-aos="fade-down"] { transform: translateY(-30px); }
+[data-aos="fade-left"] { transform: translateX(-30px); }
+[data-aos="fade-right"] { transform: translateX(30px); }
+[data-aos="zoom-in"] { transform: scale(0.95); }
+
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: translate(0) scale(1);
+}
+
+* {
+  -webkit-tap-highlight-color: rgba(255, 204, 0, 0.3);
+}
+
+a, button, [role="button"], input, select, textarea {
+  touch-action: manipulation;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .group:active .group-hover\:opacity-100,
+  .touch-active .group-hover\:opacity-100 {
+    opacity: 1 !important;
+  }
+
+  .group:active .group-hover\:scale-110,
+  .touch-active .group-hover\:scale-110 {
+    transform: scale(1.1) !important;
+  }
+
+  .group:active .group-hover\:scale-105,
+  .touch-active .group-hover\:scale-105 {
+    transform: scale(1.05) !important;
+  }
+
+  .gallery-item:active {
+    transform: translateY(-4px) !important;
+  }
+
+  .gallery-item:active img {
+    transform: scale(1.1) !important;
+  }
+}

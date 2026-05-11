@@ -18,9 +18,10 @@ import { HERO_IMAGES, ARMADA_DATA } from '../config/images';
 
   <section class="py-16 px-5 bg-light">
     <div class="max-w-6xl mx-auto text-center">
-      <h2 class="text-3xl md:text-4xl text-secondary mb-10">Jenis Armada</h2>
+      <h2 class="text-3xl md:text-4xl text-secondary mb-10" data-aos="fade-up">Jenis Armada</h2>
       <div class="grid gap-8">
         {ARMADA_DATA.map((armada, i) => (
+          <div data-aos="fade-up" data-aos-delay={i * 150}>
           <ArmadaSlider
             name={armada.name}
             type={armada.type}
@@ -30,6 +31,7 @@ import { HERO_IMAGES, ARMADA_DATA } from '../config/images';
             images={armada.images.map((src) => ({ src, alt: armada.name }))}
             index={i}
           />
+        </div>
         ))}
       </div>
     </div>

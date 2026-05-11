@@ -25,10 +25,10 @@ export const CONTACT = {
 };
 
 export const SOCIAL = {
-  facebook: '#',
-  instagram: '#',
-  twitter: '#',
-  tiktok: '#',
+  facebook: 'https://facebook.com/kangenwisata',
+  instagram: 'https://instagram.com/kangenwisata',
+  twitter: 'https://twitter.com/kangenwisata',
+  tiktok: 'https://tiktok.com/@kangenwisata',
 };
 
 export const WHATSAPP_MESSAGE =
