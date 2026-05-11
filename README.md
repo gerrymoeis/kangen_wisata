@@ -25,15 +25,15 @@ npm run preview  # Preview hasil build secara lokal
 
 ```
 main_folder/
-├── public/           # File statis (robots.txt)
 ├── src/
 │   ├── assets/      # Gambar assets
-│   ├── components/  # Komponen Astro (Navbar, Footer, Hero, dll)
-│   ├── config/      # Konfigurasi site (data site, data gambar)
+│   ├── components/   # Komponen Astro (Navbar, Footer, Hero, dll)
+│   ├── config/       # Konfigurasi site (data site, data gambar)
 │   ├── layouts/      # Template layout utama
 │   ├── pages/        # Halaman website
 │   └── styles/       # CSS global & theme
 ├── astro.config.mjs
+├── tailwind.config.ts
 ├── package.json
 └── tsconfig.json
 ```
@@ -45,6 +45,26 @@ main_folder/
 - **Sharp** — optimasi gambar (WebP)
 - **@astrojs/sitemap** — auto-generated sitemap
 
-## Deployment
+## Deployment ke Cloudflare Pages
 
-Proyek ini siap di-deploy ke **Vercel**. Pastikan environment variable `SITE_URL` sesuai dengan domain production.
+### Setup di Cloudflare Dashboard
+
+1. Buka [Cloudflare Dashboard](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
+2. Pilih **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**
+3. Pilih repository GitHub `gerrymoeis/kangen_wisata`
+4. Pada **Set up builds and deployments**, isi:
+   - **Production branch:** `main`
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+5. Klik **Save and Deploy**
+
+Auto-deploy aktif — setiap push ke `main` akan trigger build & deploy otomatis.
+
+### Preview Deployment
+
+Pull request secara otomatis akan menghasilkan preview deployment dengan URL `*.pages.dev` untuk setiap PR.
+
+### Catatan
+
+- `site` URL di `astro.config.mjs` saat ini menggunakan `https://kangen-wisata-tour.pages.dev`. Ganti dengan domain kustom Anda jika perlu.
+- Sitemap dan robots.txt dihasilkan otomatis pada saat build.
