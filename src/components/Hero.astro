@@ -15,11 +15,12 @@ const { image, title, subtitle, ctaText, ctaHref, height = '100vh' } = Astro.pro
 const optimizedBg = await getImage({ src: image, format: 'webp', width: 1920 });
 ---
 
-<section class="hero-section relative flex items-center justify-center text-center text-white overflow-hidden" style={`height: ${height};`}>
+<section class="hero-section relative flex items-center justify-center text-center text-white overflow-hidden" style={`height: ${height};`} data-parallax-section>
   <div
-    class="hero-parallax-bg absolute inset-0 bg-cover bg-center"
+    class="hero-parallax-bg absolute inset-0 bg-cover bg-center bg-fixed"
     style={`background-image: url(${optimizedBg.src});`}
     aria-hidden="true"
+    data-parallax-bg
   />
   <div class="absolute inset-0 bg-black/30" />
   <div class="relative z-10 px-4">
@@ -41,17 +42,23 @@ const optimizedBg = await getImage({ src: image, format: 'webp', width: 1920 });
   .hero-title { animation: fadeInUp 1s ease forwards; }
   .hero-subtitle { animation: fadeInUp 1s ease 0.3s forwards; }
   .hero-cta { animation: fadeInUp 1s ease 0.6s forwards; }
+
+  @media (max-width: 768px) {
+    .hero-parallax-bg {
+      background-attachment: scroll;
+    }
+  }
 </style>
 
 <script>
   function initHeroParallax() {
-    const hero = document.querySelector('.hero-section');
+    const hero = document.querySelector('[data-parallax-section]');
     if (!hero) return;
 
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
     if (!isMobile) return;
 
-    const bg = hero.querySelector('.hero-parallax-bg');
+    const bg = hero.querySelector('[data-parallax-bg]');
     if (!bg) return;
 
     let ticking = false;
